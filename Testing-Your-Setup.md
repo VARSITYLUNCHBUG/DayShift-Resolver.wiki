@@ -1,6 +1,6 @@
 # Testing your setup
 
-The log report (F3) reads the game's own log and checks it against your pick. This page shows how
+The connection check on **Advanced** (F3) reads the game's own log and checks it against your pick. This page shows how
 to prove the block works in a custom game before you rely on it in a real match. The same steps
 are in the app under F1.
 
@@ -20,9 +20,9 @@ The game rewrites it each time it starts, so copy it first if you want to keep o
 
 ## 2. Pick your server first
 
-1. Close the game.
-2. Choose your server in the dl-conn-rs dropdown.
-3. Start the game.
+1. Choose your server in the DayShift Resolver dropdown.
+2. Start the game, or restart it if it's running. Steam can stay open.
+3. Open Advanced (F3) and check that **Connection Hold** in Connection details says `Ready`.
 
 ## 3. Test in a custom game
 
@@ -30,14 +30,17 @@ The game rewrites it each time it starts, so copy it first if you want to keep o
 2. Once you're in the match, stay connected for at least 2 minutes.
 3. Leave the match.
 
-The hideout doesn't count. It runs on your own PC, so it uses no relay.
+A solo hideout doesn't count. It runs on your own PC, so it uses no relay.
+
+A private lobby can be hosted on a server you blocked, and then it fails to connect. If that
+happens, leave and create the lobby again.
 
 ## 4. Read the report
 
-Press **F3**, or run `analyze log` in the console. The report reads the log with shared access, so
+Press **F3**, or run `analyze log` in the console on Advanced. The report reads the log with shared access, so
 it's safe while the game runs. Steam IDs and player names are left out.
 
-Findings at the top are marked:
+Findings at the top of Advanced are marked:
 
 | Mark | Meaning |
 | --- | --- |
@@ -53,8 +56,8 @@ A working strict pick shows:
 | Primary | On the site you picked |
 | Backups | None, when no backup is set |
 
-Below the findings are the relay config, ping measurements, the ping table, and each relay
-connection with its loss and ping figures.
+The full report is under **Full report** on the same page. It holds the relay config, ping
+measurements, the ping table, and each relay connection with its loss and ping figures.
 
 ## What each CHECK usually means
 
@@ -77,15 +80,17 @@ about the route.
 
 When the custom game passes, play a real match and press F3 afterwards.
 
-## 6. Turn logging off
+## 6. Leave logging on
 
-Remove `-condebug -lognetapi` from Launch Options when you're done. The log grows by several
-hundred KB every few minutes. Blocking works without these options. Only the report and the Game
-counter need them.
+Keep the launch options. **Connection details** on Advanced reads the game's log to see when you're
+in a match, so a pick made mid-match waits instead of cutting it. Without the log, a pick applies at
+once, even mid-match, and the row says `No log`. The game starts its log again on each launch, so the
+file only holds the current session. Blocking works without the log.
 
 ## Checking the block directly
 
-- Open the console with the backtick key. While it's open, a report lists traffic stopped by the
-  block, such as `blocked deadlock.exe -> waw`.
+- Open the console on Advanced with the backtick key and run `start report`. The report lists traffic stopped by
+  the block, such as `blocked deadlock.exe -> waw`.
 - From an admin Command Prompt, `netsh wfp show state file=wfp.xml` writes the active filters to
   `wfp.xml`. Search it for `dl-conn-rs`.
+

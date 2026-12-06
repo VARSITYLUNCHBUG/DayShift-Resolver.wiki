@@ -1,12 +1,24 @@
-**dl-conn-rs**
+**DayShift Resolver**
 
 - [Home](Home)
 - [Installation](Installation)
-- [Using dl-conn-rs](Using-dl-conn-rs)
-- [Testing your setup](Testing-Your-Setup)
+- [First run](First-Run)
+- [Using DayShift Resolver](Using-DayShift-Resolver)
+
+**Learn**
+
+- [The window](The-Window)
 - [Settings](Settings)
+- [Updates](Updates)
 - [Console commands](Console-Commands)
+- [FAQ](FAQ)
+
+**Reference**
+
 - [How blocking works](How-Blocking-Works)
 - [ExitLag](ExitLag)
 - [Troubleshooting](Troubleshooting)
+- [Privacy](Privacy)
+- [Glossary](Glossary)
 - [Building from source](Building-from-Source)
+- [Release notes 1.0.0](Release-Notes-1.0.0)
